@@ -48,7 +48,7 @@ AR.chrome = function(active){
     document.body.appendChild(tb);
   }
   var f=document.getElementById('foot');
-  if(f){ f.className='foot no-print'; f.innerHTML='<div class="wrap"><span class="lg"><img src="assets/img/logo.webp" alt="" width="120" height="120"></span><div><b>'+AR.SCHOOL+'</b><span>اللغة العربية · مقرر AR 101 · الفصل الأول · نظام المسارات</span></div><div class="cr"><div class="m">المديرة: أ. شريفة الصقر</div><div>إعداد: أ. بروج م. شعيب</div></div></div>'; }
+  if(f){ f.className='foot no-print'; f.innerHTML='<div class="wrap"><span class="lg"><img src="assets/img/logo.webp" alt="" width="120" height="120"></span><div><b>'+AR.SCHOOL+'</b><span>اللغة العربية · مقرر AR 101 · الفصل الأول · نظام المسارات</span></div><div class="cr"><div class="m">المديرة: أ. شريفة الصقر</div><div class="m">المديرات المساعدات: أ. إيمان عبدالوهاب جاسم عبدالله / أ. معالي عواد حربي الحيص</div><div>إعداد: أ. بروج م. شعيب</div></div></div>'; }
 };
 
 AR.toast = function(msg){ var t=document.createElement('div'); t.className='toast'; t.textContent=msg; document.body.appendChild(t); setTimeout(function(){t.style.opacity=0;},1800); setTimeout(function(){t.remove();},2200); };

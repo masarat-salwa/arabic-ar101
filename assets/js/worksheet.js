@@ -64,7 +64,7 @@ function copy(T,L,secs){
     if(s.t==='fill') s.items.forEach(function(it,ii){ h+='<div class="pi">'+(ii+1)+'. '+AR.esc(it.q).replace('ـــــ','..................')+'</div>'; });
     if(s.t==='open') s.items.forEach(function(it,ii){ if(it.q) h+='<div class="pi">'+AR.esc(it.q)+'</div>'; h+='<div class="ln"></div>'+(s.items.length===1?'<div class="ln"></div>':''); });
   });
-  return h+'<div class="foot2"><span>إعداد: أ. بروج م. شعيب</span><span>المديرة: أ. شريفة الصقر</span></div></div>';
+  return h+'<div class="foot2"><span>إعداد: أ. بروج م. شعيب</span><span>المديرة: أ. شريفة الصقر</span><span>المديرات المساعدات: أ. إيمان عبدالوهاب جاسم عبدالله / أ. معالي عواد حربي الحيص</span></div></div>';
 }
 window.addEventListener('hashchange',render);
 render();
