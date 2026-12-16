@@ -85,3 +85,15 @@
 .devs .d div{text-align:center;font-weight:900;font-size:.95rem}
 .devs .d i{display:block;margin:0 auto .4rem;border:4px solid #06302d;border-radius:7px;background:#ffffff40}
 .devs p{font-weight:700;max-width:26rem}
+
+.tile.c12{grid-column:span 12}
+/* نواتج التعلم */
+.lo{display:grid;grid-template-columns:1.2fr 1fr;gap:1.2rem;align-items:start}
+.lo-cs{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:.8rem}
+.lo-c{display:flex;flex-direction:column;gap:.2rem;background:var(--bone);color:var(--ink);border-radius:18px;padding:.9rem 1rem;border-inline-start:6px solid var(--sf);text-decoration:none}
+.lo-c b{font-family:Reem;color:var(--pg);font-size:1.1rem}.lo-c span{font-weight:800;font-size:1.1rem;line-height:1.4}.lo-c small{color:#5a4a63;font-weight:700}
+.lo-c:hover,.lo-c:focus-visible{transform:translateY(-2px);box-shadow:0 8px 20px #0004}
+.lo-ps{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.lo-p{display:block;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 8px 20px #0005;text-align:center;color:var(--ink);font-weight:800;text-decoration:none}
+.lo-p img{display:block;width:100%;height:auto}.lo-p>span{display:block;padding:.25rem}
+@media (max-width:900px){.lo{grid-template-columns:1fr}}

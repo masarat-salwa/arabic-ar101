@@ -65,3 +65,7 @@
 .wsprev h3{font-family:Reem;font-size:1.7rem}
 .wsprev .b{display:flex;gap:.6rem;flex-wrap:wrap;margin-right:auto}
 .lnav{display:flex;justify-content:space-between;gap:1rem;margin-top:2.4rem;flex-wrap:wrap}
+
+/* مهمة القراءة */
+.rtask .rt{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#ffffff12;border:1px solid #ffffff2e;border-inline-start:6px solid var(--sf);border-radius:18px;padding:1rem 1.2rem}
+.rtask .rt p{font-size:1.25rem;font-weight:700;line-height:1.8;flex:1 1 22rem;margin:0}

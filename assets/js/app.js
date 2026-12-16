@@ -124,3 +124,13 @@ AR.bank = function(){
   return r;
 };
 })();
+
+/* العمل دون إنترنت: عامل خدمة يحفظ ملفات الموقع كلها بعد أول فتح (لا يعمل من file:// ولا يحتاجه) */
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('sw.js').then(function(reg){
+      function bulk(){ var w=reg.active||navigator.serviceWorker.controller; if(w) w.postMessage('cache-all'); }
+      if(reg.active) bulk(); else navigator.serviceWorker.addEventListener('controllerchange',bulk);
+    }).catch(function(){});
+  });
+}

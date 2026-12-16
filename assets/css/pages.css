@@ -78,3 +78,6 @@ select.sel{font-family:inherit;font-size:1rem;font-weight:700;border-radius:12px
 .pill{display:inline-block;border-radius:20px;padding:.05rem .7rem;font-weight:800;font-size:.85rem}
 .pill.g{background:#d8f5e3;color:#0f5e31}.pill.y{background:var(--sfL);color:#6b4a0a}.pill.r{background:#fde0dc;color:#8d1c14}.pill.x{background:#ffffff14;color:#bfa9cc}
 @media (max-width:700px){.ptab .hm{display:none}}
+
+/* التدريبات العامة الختامية */
+.rvsec{margin-top:2rem}.rvsec>h2{font-size:2rem;color:#fff;margin-bottom:.3rem}.rvsec>p{margin-bottom:1rem;line-height:1.9}.rvsec>p a{color:var(--sf);font-weight:700}

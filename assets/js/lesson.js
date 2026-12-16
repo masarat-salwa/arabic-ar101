@@ -2,6 +2,21 @@
 AR.chrome('');
 var main=AR.$('#main');
 var SECN={'تدريب':'التدريب','تقويم':'التقويم'};
+/* مهام القراءة كما وردت في رأس كل درس نصي بالكتاب */
+var TILAWA='اتلُ النص القرآني السابق تلاوة صحيحة مراعيًا أحكام التجويد.';
+var READ={'1-1':[20,TILAWA],'1-2':[22,TILAWA],'1-3':[24,TILAWA],'1-4':[26,TILAWA],
+ '2-1':[56,'ألقِ القصيدة إلقاءً معبّرًا، مراعيًا الضبط الصحيح لكلماتها.'],
+ '2-2':[58,'ألقِ القصيدة إلقاءً معبّرًا، مراعيًا ضبط الكلمات.'],
+ '2-3':[61,'ألقِ القصيدة إلقاءً مراعيًا سلامة الضبط، وحسن الإلقاء، وتمثيل المعنى.'],
+ '2-4':[63,'ألقِ القصيدة إلقاءً معبّرًا مراعيًا سلامة الضبط، وحسن الإلقاء، وتمثيل المعنى.'],
+ '3-1':[95,'اقرأ النص قراءة صامتة، متأمّلًا ما ورد في مدخل الموضوع.'],
+ '3-2':[97,'اقرأ من أول النص إلى قوله: «ولو قطعها الناس» قراءة جهرية، مراعيًا الضبط الصحيح للكلمات بنيةً وآخرًا.'],
+ '3-3':[99,'اقرأ من قول الكاتب: «وشيء آخر»... إلى قوله: «خير الناس»، قراءة جهرية، مراعيًا السرعة المناسبة والفصل والوصل.'],
+ '3-4':[101,'اقرأ من قول الكاتب: «لقد غلونا في جدّنا»... إلى آخر النص، مراعيًا مهارات القراءة الجهرية.'],
+ '4-1':[138,'اقرأ النص قراءة متأنية مراعيًا الضبط الصحيح لكلماته.'],
+ '4-2':[140,'اقرأ النص قراءة صحيحة مراعيًا سلامة الضبط، وحسن الإلقاء.'],
+ '4-3':[142,'اقرأ النص قراءة صحيحة مراعيًا سلامة الضبط، وحسن الإلقاء، وتمثيل المعنى.'],
+ '4-4':[144,'اقرأ النص قراءة صحيحة مراعيًا سلامة الضبط، وحسن الإلقاء، وتمثيل المعنى.']};
 
 function parse(){ var h=(location.hash||'#1-1').slice(1).split('/'); var p=h[0].split('-'); var t=+p[0]||1, n=+p[1]||1; if(!AR.lesson(t,n)){t=1;n=1;} return {t:t,n:n,go:h[1]}; }
 
@@ -14,7 +29,7 @@ function render(){
   var isText = L.n<=5;
   var qcard='';
   if(L.quran){
-    qcard='<div class="note">'+AR.esc(L.note)+'</div><div class="qr"><div class="tg"><b>النص القرآني</b>كما ورد في صفحة الكتاب</div><div class="sc"><img src="assets/img/'+L.quran.img+'" alt="صورة الآيات كما وردت في صفحة الكتاب"></div><small>'+AR.esc(L.quran.cap)+' · صورة مطابقة لصفحة الكتاب، ولا يُعاد كتابة الآيات.</small></div>';
+    qcard=(L.note?'<div class="note">'+AR.esc(L.note)+'</div>':'')+'<div class="qr"><div class="tg"><b>النص القرآني</b>كما ورد في صفحة الكتاب</div><div class="sc"><img src="assets/img/'+L.quran.img+'" alt="صورة الآيات كما وردت في صفحة الكتاب"></div><small>'+AR.esc(L.quran.cap)+' · صورة مطابقة لصفحة الكتاب، ولا يُعاد كتابة الآيات.</small></div>';
   } else if(T.quran && L.n<=4){
     qcard='<div class="qr"><div class="tg"><b>النص القرآني</b>كما ورد في الكتاب</div><div class="sc"><img src="assets/img/'+T.quran.img+'" alt="صورة الآيات كما وردت في صفحة الكتاب" loading="lazy"></div><small>'+AR.esc(T.quran.cap)+' · صورة مطابقة لصفحة الكتاب، ولا يُعاد كتابة الآيات.</small></div>';
   }
@@ -27,6 +42,7 @@ function render(){
    '<nav class="steps" aria-label="دروس الموضوع">'+steps+'</nav></div></section>'+
   '<nav class="ltabs no-print" aria-label="أقسام الدرس"><div class="wrap"><a href="#" data-to="s1"><b>1</b>الكتاب وحلّ الأسئلة</a><a href="#" data-to="s2"><b>2</b>شرح وأمثلة</a><a href="#" data-to="s3"><b>3</b>اختبار الدرس</a><a href="#" data-to="s4"><b>4</b>ورقة العمل</a></div></nav>'+
   '<div class="wrap">'+
+   (READ[key]?'<section class="lsec rtask" id="s0"><h2><span class="k">ق</span>مهمة القراءة <span class="chip" style="font-family:Tajawal;font-size:.9rem">من الكتاب ص <span class="n">'+READ[key][0]+'</span></span></h2><div class="rt"><p>'+AR.esc(READ[key][1])+'</p><button class="btn a sm" id="rtgo">افتح النص واقرأ ←</button></div></section>':'')+
    '<section class="lsec" id="s1"><h2><span class="k">1</span>صفحة الكتاب وحلّ أسئلته</h2>'+
     '<div class="solve"><div class="viewer"><div class="vbar"><button class="vbtn" id="vprev" aria-label="الصفحة السابقة">→</button><span class="pg" id="vpg"></span><button class="vbtn" id="vnext" aria-label="الصفحة التالية">←</button>'+
       (isText?'<button class="vbtn" id="vtext">النص</button>':'')+'<span class="sp"></span><button class="vbtn" id="vzoom">تكبير</button><a class="vbtn" id="vfull" style="display:grid;place-items:center">افتح في الكتاب</a></div>'+
@@ -41,6 +57,7 @@ function render(){
   '</div>';
   AR.$$('.ltabs a').forEach(function(a){ a.onclick=function(e){ e.preventDefault(); document.getElementById(a.dataset.to).scrollIntoView({behavior:'smooth'}); }; });
   viewer(T,L);
+  var rg=AR.$('#rtgo'); if(rg) rg.onclick=function(){ var vt=AR.$('#vtext'); if(vt&&vt.textContent==='النص') vt.click(); AR.$('#s1').scrollIntoView({behavior:'smooth'}); };
   AR.quiz(AR.$('#quiz'), L.q, {key:key, after:'<a class="btn s" href="#" id="toEx">راجع الشرح</a>', onDone:function(){ var b=AR.$('#toEx'); if(b) b.onclick=function(e){e.preventDefault();AR.$('#s2').scrollIntoView({behavior:'smooth'});}; }});
   if(r.go==='quiz') setTimeout(function(){ AR.$('#s3').scrollIntoView(); },50); else window.scrollTo(0,0);
 }
@@ -74,12 +91,12 @@ function viewer(T,L){
 function notebook(p){
   AR.$('#nbpg').innerHTML='ص <span class="n">'+p+'</span>';
   var qs=(window.BOOKQ&&BOOKQ[p])||[], sec='';
-  var prev=(window.BOOKQ&&BOOKQ[p-1])||[]; if(prev.length) sec=prev[prev.length-1][0];
+  var prev=(window.BOOKQ&&BOOKQ[p-1])||[]; if(prev.length && SECN[prev[prev.length-1][0]]) sec=prev[prev.length-1][0];
   var html='';
   if(!qs.length){
     html='<p class="hint">لا أسئلة مرقّمة في هذه الصفحة؛ اقرأها جيدًا، واكتب ملاحظاتك هنا.</p>'+box('p'+p+'-notes','ملاحظاتي');
   } else {
-    qs.forEach(function(q){ if(q[0]) sec=q[0]; var lab=(SECN[sec]||'سؤال')+' · س'+q[1]; html+=box('p'+p+'-'+(sec||'q')+'-'+q[1], lab); });
+    qs.forEach(function(q){ if(q[0]) sec=q[0]; var lab=(SECN[sec]||sec||'سؤال')+' · '+(q[2]||('س'+q[1])); html+=box('p'+p+'-'+(sec||'q')+'-'+q[1], lab); });
   }
   var nbq=AR.$('#nbq'); nbq.innerHTML=html;
   AR.$$('textarea',nbq).forEach(function(ta){

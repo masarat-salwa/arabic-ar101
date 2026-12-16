@@ -1,7 +1,7 @@
 (function(){
 AR.chrome('book');
 var MIN=0, MAX=174, EXTRA=[];
-var tocH='<h3>البداية</h3><a href="#0" data-p="0"><span>الغلاف</span></a><a href="#9" data-p="9"><span>المحتوى</span><span class="n">9</span></a><a href="#11" data-p="11"><span>المقدمة</span><span class="n">11</span></a>';
+var tocH='<h3>البداية</h3><a href="#0" data-p="0"><span>الغلاف</span></a><a href="#9" data-p="9"><span>المحتوى (1)</span><span class="n">9</span></a><a href="#10" data-p="10"><span>المحتوى (2)</span><span class="n">10</span></a><a href="#11" data-p="11"><span>المقدمة</span><span class="n">11</span></a><a href="#13" data-p="13"><span>نواتج التعلّم</span><span class="n">13</span></a>';
 AR.topics.forEach(function(T){
   tocH+='<h3>'+T.letter+' · '+AR.esc(T.title)+'</h3><a href="#'+T.start+'" data-p="'+T.start+'"><span>مدخل الموضوع</span><span class="n">'+T.start+'</span></a><a href="#'+T.text[0]+'" data-p="'+T.text[0]+'"><span>النص</span><span class="n">'+T.text[0]+'</span></a>';
   T.lessons.forEach(function(L){ tocH+='<a href="#'+L.pages[0]+'" data-p="'+L.pages[0]+'"><span>'+L.n+'. '+AR.esc(L.title)+'</span><span class="n">'+L.pages[0]+'</span></a>'; });
